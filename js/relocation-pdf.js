@@ -177,7 +177,7 @@
         const depLow = Math.round(r[0] * (capM ? Math.min(1, capM) : 1));
         const depHigh = Math.round(r[1] * (capM ? capM : 1.5));
         const rows = [
-            [share ? 'Your share of first month\'s rent' : 'First month\'s rent', r, cityRent ? 'Estimated range in ' + ctx.destName : rent ? 'Estimated for the neighborhoods in this plan' : 'Typical US range; check local listings'],
+            [share ? 'Your share of first month\'s rent' : 'First month\'s rent', r, cityRent ? (ctx.city.census ? 'Census median for ' + ctx.destName + ', plus room for new-listing prices' : 'Estimated range in ' + ctx.destName) : rent ? 'Estimated for the neighborhoods in this plan' : 'Typical US range; check local listings'],
             ['Security deposit', [depLow, depHigh], R ? (capM ? R.name + ' caps it at ' + capM + ' month' + (capM === 1 ? '' : 's') : 'No statewide cap in ' + R.name) : 'Often 1 month\'s rent'],
             ['Moving (truck or movers)', h.moving, 'Depends on distance and how much you own'],
             ['Application and admin fees', [50, 300], 'Ask for every fee in writing'],
@@ -652,6 +652,7 @@
             [share ? 'YOUR RENT SHARE (EST.)' : 'TYPICAL RENT (EST.)', rent ? T.range(rent) + '/mo' : T.range([1200, 2500]) + ' (US)', C.sky, 'city'],
             !(c && c.costOfLiving) && ctx.advice && ctx.advice.monthly.length
                 ? ['MONTHLY BUDGET (EST.)', T.range(ctx.advice.monthly.reduce((a, m) => [a[0] + m.range[0], a[1] + m.range[1]], [0, 0])), C.teal, 'star']
+                : c && c.census ? ['RENT VS. THE US MEDIAN', Math.abs(c.census.vsUS) < 3 ? 'About the same' : Math.abs(c.census.vsUS) + '% ' + (c.census.vsUS > 0 ? 'above' : 'below'), C.teal, 'star']
                 : ['COST OF LIVING', c && c.costOfLiving ? (T.vsUSLabel(c.costOfLiving.vsUS) || 'See city page') : 'Look it up locally', C.teal, 'star'],
             ['DEPOSIT CAP', R ? (capM ? capM + ' month' + (capM === 1 ? '' : 's') + '\u2019 rent' : 'No state cap') : 'Check local law', C.coral, 'pin']
         ];
@@ -909,7 +910,8 @@
             const rent = c.rent || {};
             const rows = [];
             if (col.vsUS != null) rows.push([{ t: 'Cost of living', bold: true }, T.vsUSLabel(col.vsUS) || '', col.summary || '']);
-            if (rent[v.housing]) rows.push([{ t: 'Rent, ' + HOUSING[v.housing].label, bold: true }, T.range(rent[v.housing]) + '/mo', (c.rentNotes && c.rentNotes[v.housing]) || 'Typical range for the main neighborhoods']);
+            if (rent[v.housing]) rows.push([{ t: 'Rent, ' + HOUSING[v.housing].label, bold: true }, T.range(rent[v.housing]) + '/mo', (c.rentNotes && c.rentNotes[v.housing]) || (c.census ? T.CENSUS_NOTE : '') || 'Typical range for the main neighborhoods']);
+            if (c.census) rows.push([{ t: 'Compared with the US', bold: true }, '', 'Rents here run ' + T.rentVsUS(c.census.vsUS) + ' (all apartment and house sizes).']);
             if (col.utilities) rows.push([{ t: 'Utilities', bold: true }, T.range(col.utilities) + '/mo', 'Electric, gas, water and internet for one household']);
             if (col.transitPass) rows.push([{ t: 'Transit', bold: true }, '', col.transitPass]);
             if (rows.length) st.table([{ label: 'At a glance', w: 0.25 }, { label: 'Estimate', w: 0.26 }, { label: 'Notes', w: 0.49 }], rows, { after: 8 });
@@ -1485,13 +1487,14 @@
         if (!sel) return;
         const other = sel.querySelector('option[value="__other"]');
         const group = document.createElement('optgroup');
-        group.label = 'Cities with local rules';
-        data.cities.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(c => {
+        group.label = data.cities.length + ' cities, A to Z';
+        data.cities.slice().sort((a, b) => a.name.localeCompare(b.name) || a.state.localeCompare(b.state)).forEach(c => {
             const op = document.createElement('option');
             op.value = c.id; op.textContent = c.name + ', ' + c.state;
             group.appendChild(op);
         });
-        sel.insertBefore(group, other);
+        // "Other city" stays on top, so nobody scrolls the whole list to find it.
+        if (other) other.after(group); else sel.appendChild(group);
     }
 
     function fillDatalist() {
@@ -1500,6 +1503,8 @@
         if (!dl || !list.length) return;
         dl.innerHTML = list.map(c => '<option value="' + c.replace(/"/g, '&quot;') + '"></option>').join('');
     }
+
+    window.addEventListener('anchor:personal', () => choose('personal'));
 
     function init() {
         const form = $('#pdfForm');

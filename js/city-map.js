@@ -24,6 +24,7 @@
     function drawerHtml(c) {
         const col = c.costOfLiving || {};
         const rent = c.rent || {};
+        const census = c.census || null;
         const cats = data.categories || {};
         const R = T.stateRules(c.state);
         const nuanceBlocks = Object.keys(c.nuances || {}).filter(k => (c.nuances[k] || []).length).map(k => `
@@ -38,7 +39,7 @@
             </div>
             <div class="drawer-scroll">
                 <p class="drawer-tagline">${esc(c.tagline || '')}</p>
-                <div class="drawer-block" style="border-top:0;margin-top:0;padding-top:0">
+                ${census ? '' : `<div class="drawer-block" style="border-top:0;margin-top:0;padding-top:0">
                     <h4>Cost of living <span class="est-badge">Estimate</span></h4>
                     <div class="col-row">
                         <div class="col-stat"><b>${typeof col.vsUS === 'number' ? (col.vsUS > 0 ? '+' : '') + col.vsUS + '%' : '—'}</b><span>vs. US average</span></div>
@@ -46,13 +47,14 @@
                         <div class="col-stat"><b>${rent.studio ? esc(T.money(rent.studio[0])) + '+' : '—'}</b><span>Studio / 1BR rent</span></div>
                     </div>
                     ${col.summary ? `<p class="drawer-note">${esc(col.summary)}</p>` : ''}
-                </div>
-                <div class="drawer-block">
-                    <h4>Typical rent <span class="est-badge">Estimate</span></h4>
+                </div>`}
+                <div class="drawer-block"${census ? ' style="border-top:0;margin-top:0;padding-top:0"' : ''}>
+                    <h4>${census ? 'Rent to plan for' : 'Typical rent'} <span class="est-badge">Estimate</span></h4>
                     <table class="rent-table"><tbody>
                         ${Object.keys(RENT_LABELS).filter(k => rent[k]).map(k => `<tr><th scope="row">${RENT_LABELS[k]}${c.rentNotes && c.rentNotes[k] ? ' *' : ''}</th><td>${esc(T.range(rent[k]))}/mo</td></tr>`).join('')}
                     </tbody></table>
                     ${c.rentNotes ? Object.keys(c.rentNotes).map(k => `<p class="drawer-note" style="margin-top:.4rem">* ${esc(c.rentNotes[k])}</p>`).join('') : ''}
+                    ${census ? `<p class="drawer-note" style="margin-top:.5rem">Rents here run <strong>${esc(T.rentVsUS(census.vsUS))}</strong>. ${esc(T.CENSUS_NOTE)}</p>` : ''}
                     ${col.transitPass ? `<p class="drawer-note" style="margin-top:.5rem">Transit: ${esc(col.transitPass)}</p>` : ''}
                 </div>
                 ${nuanceBlocks}
@@ -70,7 +72,7 @@
         return `<div class="drawer-empty">
             <span class="est-badge">Pick a city</span>
             <h3>What's it really like to move there?</h3>
-            <p>Choose a city on the map or from the list. You'll see estimated rent and cost of living, the local rules newcomers miss, and a button that builds your free relocation PDF for that city.</p>
+            <p>Choose a city on the map or search for one. You'll see estimated rent, the local rules newcomers miss, and a button that builds your free relocation PDF for that city.</p>
         </div>`;
     }
 
@@ -89,7 +91,7 @@
         if (map && !(opts && opts.noPan)) map.flyTo([c.lat, c.lng], Math.max(map.getZoom(), 5), { duration: 0.6 });
         const hint = $('[data-map-hint]'); if (hint) hint.hidden = true;
         // On narrow screens the drawer sits under the map; bring it into view.
-        if (window.matchMedia('(max-width: 959px)').matches && !(opts && opts.quiet)) drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (window.matchMedia('(max-width: 959px)').matches && !(opts && opts.quiet)) drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
         try { (window.dataLayer = window.dataLayer || []).push({ event: 'city_map_open', city: id }); } catch (e) { /* ignore */ }
     }
 
@@ -104,7 +106,32 @@
     function renderChips() {
         const box = $('[data-city-chips]');
         if (!box) return;
-        box.innerHTML = data.cities.map(c => `<button type="button" class="city-chip" data-city-chip="${esc(c.id)}" aria-pressed="false">${esc(c.name)}</button>`).join('');
+        const input = $('[data-city-search]');
+        const more = $('[data-city-more]');
+        const list = data.cities.slice().sort((a, b) => a.name.localeCompare(b.name) || a.state.localeCompare(b.state));
+        const stateName = c => { const R = T.stateRules(c.state); return (R ? R.name : c.state).toLowerCase(); };
+        let all = false;
+        const draw = () => {
+            const q = (input ? input.value : '').toLowerCase().replace(/\./g, '').trim();
+            const shown = q
+                ? list.filter(c => { const label = (c.name + ', ' + c.state).toLowerCase().replace(/\./g, ''); return label.indexOf(q) === 0 || label.indexOf(' ' + q) > -1 || stateName(c).indexOf(q) === 0; })
+                : (all ? list : list.filter(c => !c.census));
+            box.innerHTML = shown.map(c => `<button type="button" class="city-chip" data-city-chip="${esc(c.id)}" aria-pressed="${c.id === activeId}">${esc(c.name)}, ${esc(c.state)}</button>`).join('') ||
+                '<p class="city-none">That city isn\'t on the map yet, but your free PDF still works for it. Choose "Other city" in the form below.</p>';
+            if (more) { more.hidden = Boolean(q); more.textContent = all ? 'Show fewer cities' : 'Show all ' + list.length + ' cities'; more.setAttribute('aria-expanded', String(all)); }
+        };
+        draw();
+        if (input) {
+            input.addEventListener('input', draw);
+            input.addEventListener('keydown', e => {
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                const first = input.value.trim() && box.querySelector('[data-city-chip]');
+                if (first) first.click();
+            });
+        }
+        if (more) more.addEventListener('click', () => { all = !all; draw(); });
+        document.querySelectorAll('[data-city-count]').forEach(el => { el.textContent = String(list.length); });
         const disc = $('[data-map-disclaimer]');
         if (disc && data.disclaimer) disc.textContent = data.disclaimer + (data.updated ? ' Updated ' + data.updated + '.' : '');
     }
@@ -126,19 +153,20 @@
                 maxZoom: 19, className: 'osm-tiles',
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
             }).addTo(map);
-            const syncZoom = () => el.classList.toggle('show-labels', map.getZoom() >= 5.5);
+            const syncZoom = () => { el.classList.toggle('show-labels', map.getZoom() >= 5.5); el.classList.toggle('show-minor-labels', map.getZoom() >= 7); };
             map.on('zoomend', syncZoom);
             const bounds = [];
             data.cities.forEach(c => {
                 const icon = L.divIcon({
-                    className: 'city-pin',
+                    className: 'city-pin' + (c.census ? ' is-minor' : ''),
                     html: `<button type="button" aria-label="${esc(c.name)}, ${esc(c.state)}: show local rules"><span class="dot"></span><span class="lbl">${esc(c.name)}</span></button>`,
                     iconSize: [14, 14], iconAnchor: [0, 0]
                 });
-                const m = L.marker([c.lat, c.lng], { icon, keyboard: false, title: c.name }).addTo(map);
+                const m = L.marker([c.lat, c.lng], { icon, keyboard: false, title: c.name + ', ' + c.state }).addTo(map);
                 m.on('click', () => openCity(c.id, { noPan: true }));
                 markers[c.id] = m;
-                bounds.push([c.lat, c.lng]);
+                // Open on the lower 48; Alaska and Hawaii are a pan or a search away.
+                if (c.state !== 'AK' && c.state !== 'HI') bounds.push([c.lat, c.lng]);
             });
             map.fitBounds(bounds, { padding: [40, 40] });
             syncZoom();

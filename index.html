@@ -2084,6 +2084,7 @@
 
             <div class="nav-links hidden md:flex" id="navLinks">
                 <a href="#generator" data-nav-target="generator">Free PDF</a>
+                <a href="#generator" data-nav-target="generator" data-want-personal data-mode="personal">Personal plan</a>
                 <a href="#city-map" data-nav-target="city-map">City map</a>
                 <a href="#how-it-works" data-nav-target="how-it-works">How it works</a>
                 <a href="#cities" data-nav-target="cities">City data</a>
@@ -2102,6 +2103,7 @@
         </div>
         <div id="mobileMenu" class="md:hidden shell text-gray-700" hidden>
             <a href="#generator" data-nav-target="generator" class="hover:text-brand-600">Free PDF</a>
+            <a href="#generator" data-nav-target="generator" data-want-personal data-mode="personal" class="hover:text-brand-600">Personal plan</a>
             <a href="#city-map" data-nav-target="city-map" class="hover:text-brand-600">City map</a>
             <a href="#how-it-works" data-nav-target="how-it-works" class="hover:text-brand-600">How it works</a>
             <a href="#cities" data-nav-target="cities" class="hover:text-brand-600">City data</a>
@@ -2200,7 +2202,7 @@
                 <div class="section-head">
                     <span class="eyebrow">Interactive city map</span>
                     <h2 class="h-section text-ink-900 mb-4" id="map-title">Click a city. Read the fine print.</h2>
-                    <p class="section-lede text-gray-600">Rent ranges, cost of living and the local rules that trip newcomers up: wage taxes, parking permits, deposit norms, winter prep and transit quirks. Then make a free PDF for that city in one click.</p>
+                    <p class="section-lede text-gray-600"><span data-city-count>129</span> cities in all 50 states and DC, with rent and the local rules that trip newcomers up: wage taxes, parking permits, deposit norms, winter prep and transit quirks. Then make a free PDF for that city in one click.</p>
                 </div>
 
                 <div class="map-wrap">
@@ -2213,11 +2215,16 @@
                         <div class="drawer-empty">
                             <span class="est-badge">Pick a city</span>
                             <h3>What's it really like to move there?</h3>
-                            <p>Choose a city on the map or from the list. You'll see estimated rent and cost of living, the local rules newcomers miss, and a button that builds your free relocation PDF for that city.</p>
+                            <p>Choose a city on the map or search for one. You'll see estimated rent, the local rules newcomers miss, and a button that builds your free relocation PDF for that city.</p>
                         </div>
                     </aside>
                 </div>
-                <div class="city-chips" data-city-chips aria-label="Choose a city"></div>
+                <div class="city-find">
+                    <label class="sr-only" for="citySearch">Search for a city or state</label>
+                    <input type="search" id="citySearch" data-city-search placeholder="Search a city or state" autocomplete="off">
+                </div>
+                <div class="city-chips" data-city-chips role="group" aria-label="Choose a city"></div>
+                <div class="city-more"><button type="button" class="city-more-btn" data-city-more aria-expanded="false" hidden></button></div>
                 <p class="map-disclaimer" data-map-disclaimer>Rent and cost-of-living figures are rough estimates for planning, not quotes. Rules change, so check the official source before relying on one.</p>
             </div>
         </section>
@@ -2979,6 +2986,7 @@
             </svg>
             <div class="relative z-10">
             <div class="survey-frame">
+                <button type="button" class="survey-back" data-survey-prev><span aria-hidden="true">&larr;</span> Back to the main page</button>
                 <div class="survey-progress">
                     <div class="survey-progress-row">
                         <div>Step <span data-step-current>1</span> of <span data-step-total>3</span></div>
@@ -3045,6 +3053,7 @@
             </svg>
             <div class="relative z-10">
             <div class="survey-frame">
+                <button type="button" class="survey-back" data-survey-prev><span aria-hidden="true">&larr;</span> Back to step 1</button>
                 <div class="survey-progress">
                     <div class="survey-progress-row">
                         <div>Step <span data-step-current>1</span> of <span data-step-total>3</span></div>
@@ -3162,6 +3171,7 @@
             </svg>
             <div class="relative z-10">
             <div class="survey-frame">
+                <button type="button" class="survey-back" data-survey-prev><span aria-hidden="true">&larr;</span> Back to step 2</button>
                 <div class="survey-progress">
                     <div class="survey-progress-row">
                         <div>Step <span data-step-current>1</span> of <span data-step-total>3</span></div>
@@ -3853,12 +3863,48 @@
         /* ============================================================
            4. PAGE NAVIGATION + PROGRESS
            ============================================================ */
+        /* The browser's back and forward arrows. Every page change and every jump
+           to a section adds a history entry; popstate (bound in init) restores
+           it. History can throw in sandboxed frames, so it is always optional. */
+        const plainUrl = () => window.location.pathname + window.location.search;
+        function pushEntry(entry) {
+            try {
+                const now = window.history.state;
+                window.history.replaceState(Object.assign({ page: document.body.dataset.page || 'home' }, now, { y: window.scrollY }), '');
+                window.history.pushState(entry, '', plainUrl());
+            } catch (e) { /* the site still works without it */ }
+        }
+        function restoreEntry(event) {
+            const s = event.state;
+            if (!s || !s.page) return;   // a plain #link: routeHash handles it
+            if (s.page !== (document.body.dataset.page || 'home')) goToPage(s.page, { history: false, instant: true, focus: false });
+            closeMobileMenu();
+            const settle = () => {
+                const section = s.section && document.getElementById(s.section);
+                if (typeof s.y === 'number') window.scrollTo({ top: s.y, behavior: 'instant' });
+                else if (section) section.scrollIntoView({ behavior: 'instant', block: 'start' });
+            };
+            settle();
+            setTimeout(settle, 60);      // again once the page has its full height
+        }
+        /* An on-page Back button: step back in history when that is where it
+           leads, so the browser's arrow never bounces people in a loop. */
+        function backTo(pageId) {
+            let s = null;
+            try { s = window.history.state; } catch (e) { /* ignore */ }
+            if (s && s.prev === pageId) window.history.back();
+            else goToPage(pageId);
+        }
+
         function goToPage(pageId, opts) {
             const options = opts || {};
             const target = document.getElementById('page-' + pageId);
             if (!target) return;
             const from = document.body.dataset.page || 'home';
             if ((pageId === 'privacy' || pageId === 'terms') && from !== 'privacy' && from !== 'terms') docReturn = from;
+            const step = /^survey-([123])$/.exec(pageId);
+            if (step) currentStep = Number(step[1]);
+            if (options.history !== false && pageId !== from) pushEntry({ page: pageId, prev: from });
             document.body.dataset.page = pageId;
             if (pageId !== 'home') { const ap = $('#askPanel'); if (ap) ap.hidden = true; }
             if (pageId === 'plan') renderPlan();
@@ -3869,7 +3915,7 @@
             void target.offsetWidth;
             target.classList.add('slide-in');
 
-            window.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'instant' });
             closeMobileMenu();
 
             const heading = target.querySelector('h1, h2');
@@ -3893,12 +3939,12 @@
             announce(`Step ${currentStep} of ${TOTAL_STEPS}. ${percent}% complete.`);
         }
 
-        function startSurvey() {
+        function startSurvey(opts) {
             currentStep = 1;
             const saved = loadPlan();
             if (saved && !readDraft()) applyAnswersToForm(saved.answers);
             else offerResume();
-            goToPage('survey-1');
+            goToPage('survey-1', opts);
             track('survey_start', { returning: Boolean(saved) });
         }
 
@@ -3912,9 +3958,9 @@
         }
 
         function prevStep() {
-            if (currentStep <= 1) { goToPage('home'); return; }
+            if (currentStep <= 1) { backTo('home'); return; }
             currentStep -= 1;
-            goToPage('survey-' + currentStep);
+            backTo('survey-' + currentStep);
         }
 
         /* ============================================================
@@ -4627,13 +4673,15 @@
             btn.setAttribute('aria-label', 'Open menu');
         }
 
-        function navToSection(sectionId) {
+        function navToSection(sectionId, opts) {
             const go = () => {
                 const section = document.getElementById(sectionId);
                 if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
             };
-            if (!$('#page-home').classList.contains('active')) {
-                goToPage('home', { focus: false });
+            const from = document.body.dataset.page || 'home';
+            if (!opts || opts.history !== false) pushEntry({ page: 'home', section: sectionId, prev: from });
+            if (from !== 'home') {
+                goToPage('home', { focus: false, history: false });
                 setTimeout(go, 220);
             } else {
                 go();
@@ -5200,10 +5248,15 @@
                 const pageLink = t.closest('[data-nav-page]');
                 if (pageLink) { event.preventDefault(); goToPage(pageLink.dataset.navPage); return; }
 
-                if (t.closest('[data-doc-back]')) { event.preventDefault(); goToPage(docReturn || 'home'); return; }
+                if (t.closest('[data-doc-back]')) { event.preventDefault(); backTo(docReturn || 'home'); return; }
 
                 const navLink = t.closest('[data-nav-target]');
-                if (navLink) { event.preventDefault(); navToSection(navLink.dataset.navTarget); return; }
+                if (navLink) {
+                    event.preventDefault();
+                    if (navLink.hasAttribute('data-want-personal')) window.dispatchEvent(new Event('anchor:personal'));
+                    navToSection(navLink.dataset.navTarget);
+                    return;
+                }
 
                 if (t.closest('[data-survey-next]')) { event.preventDefault(); nextStep(); return; }
                 if (t.closest('[data-survey-prev]')) { event.preventDefault(); prevStep(); return; }
@@ -5789,10 +5842,13 @@
         function routeHash() {
             const hash = window.location.hash.replace('#', '');
             if (!hash) return;
-            if (hash === 'start') startSurvey();
-            else if (hash === 'plan') goToPage('plan', { instant: true });
-            else if (hash === 'privacy' || hash === 'terms') goToPage(hash, { instant: true });
-            else if (hash === 'generator' || hash === 'city-map') setTimeout(() => navToSection(hash), 60);
+            try { if (window.history.state && window.history.state.page) return; } catch (e) { /* ignore */ }
+            // The browser already made an entry for this address: name it, don't add one.
+            const name = (page, section) => { try { window.history.replaceState({ page, section }, ''); } catch (e) { /* ignore */ } };
+            const quiet = { instant: true, history: false };
+            if (hash === 'start') { startSurvey(quiet); name('survey-1'); }
+            else if (hash === 'plan' || hash === 'privacy' || hash === 'terms') { goToPage(hash, quiet); name(hash); }
+            else if (hash === 'generator' || hash === 'city-map') { name('home', hash); setTimeout(() => navToSection(hash, { history: false }), 60); }
         }
 
         function init() {
@@ -5823,7 +5879,10 @@
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitClosingTitle);
             let refit;
             window.addEventListener('resize', () => { clearTimeout(refit); refit = setTimeout(fitClosingTitle, 120); });
+            // After a reload the page starts at home, so the entry must say so too.
+            try { window.history.replaceState(window.location.hash ? null : { page: 'home' }, ''); } catch (e) { /* ignore */ }
             routeHash();
+            window.addEventListener('popstate', restoreEntry);
             window.addEventListener('hashchange', routeHash);
         }
 

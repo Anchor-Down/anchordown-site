@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "disclaimer": "Rent ranges, cost-of-living figures and transit prices are rough planning estimates, not quotes. Local rules change: check the official city or state source before you rely on one.",
+  "categories": {
+    "taxes": "Taxes & paychecks",
+    "parking": "Parking & your car",
+    "lease": "Leases & deposits",
+    "weather": "Weather prep",
+    "transit": "Getting around"
+  },
+  "cities": [
+    {
+      "id": "pittsburgh",
+      "localIncomeTax": true,
+      "name": "Pittsburgh",
+      "state": "PA",
+      "lat": 40.4406,
+      "lng": -79.9959,
+      "tagline": "Affordable rents, steep hills and a local wage tax most newcomers miss.",
+      "costOfLiving": {
+        "vsUS": -5,
+        "summary": "A little below the US average. Rent is the big win; car insurance and winter heating bills are the surprises.",
+        "utilities": [130, 240],
+        "transitPass": "About $100/mo (Pittsburgh Regional Transit)"
+      },
+      "rent": { "studio": [1050, 1550], "twoBr": [1450, 2300], "house": [1600, 2600] },
+      "nuances": {
+        "taxes": [
+          "City residents pay a 3% local Earned Income Tax (1% city + 2% school district) on top of Pennsylvania's 3.07% flat income tax. Make sure HR has your new home address so it's withheld.",
+          "If you work in the city you'll also see a $52/yr Local Services Tax taken from your paycheck."
+        ],
+        "parking": [
+          "Many neighborhoods use Residential Permit Parking (RPP) zones. Permits are cheap but usually require proof of address and a vehicle registered to it.",
+          "Pennsylvania gives new residents 60 days to switch their driver's license and registration."
+        ],
+        "lease": [
+          "Pennsylvania caps deposits at 2 months' rent in the first year of a lease and 1 month from year two on; it must come back within 30 days with an itemized list.",
+          "Lots of Oakland and Shadyside leases turn over around August 1 because of the universities. Search in spring for the best pick."
+        ],
+        "weather": [
+          "Expect roughly 40 inches of snow a year and lots of freeze-thaw. Ask who shovels the walk and whether the street is on a plow route.",
+          "Older brick houses can be drafty. Ask for last winter's heating bills before signing."
+        ],
+        "transit": [
+          "Buses, the T light rail and two inclines. Downtown parking is pricey, so a bus pass can beat driving.",
+          "The \"Pittsburgh left\" (letting an oncoming car turn first at a light) is local habit, not law. Don't count on it."
+        ]
+      },
+      "sources": [
+        { "label": "City of Pittsburgh", "url": "https://pittsburghpa.gov/" }
+      ]
+    },
+    {
+      "id": "philadelphia",
+      "localIncomeTax": true,
+      "name": "Philadelphia",
+      "state": "PA",
+      "lat": 39.9526,
+      "lng": -75.1652,
+      "tagline": "Big-city life at a mid-city price, with a city wage tax to plan around.",
+      "costOfLiving": {
+        "vsUS": 5,
+        "summary": "Slightly above the US average. The city wage tax and car insurance are what catch newcomers off guard.",
+        "utilities": [140, 260],
+        "transitPass": "About $100/mo (SEPTA monthly pass)"
+      },
+      "rent": { "studio": [1300, 1900], "twoBr": [1800, 2800], "house": [1900, 3000] },
+      "nuances": {
+        "taxes": [
+          "Philadelphia residents pay a city Wage Tax of about 3.75% of wages (non-residents who work in the city pay less), on top of Pennsylvania's 3.07%.",
+          "The rate changes most July 1. Check your first paystub to confirm it's being withheld at the resident rate."
+        ],
+        "parking": [
+          "Residential permit parking is run by the Philadelphia Parking Authority. You'll generally need Pennsylvania registration at your new address to get one.",
+          "Street-sweeping and snow-emergency routes are posted block by block, and the tow lot is not cheap."
+        ],
+        "lease": [
+          "Pennsylvania's deposit cap is 2 months' rent in year one, 1 month after that.",
+          "Since December 2025, if a first-year deposit is more than one month's rent you can pay one month up front and the rest in three monthly installments (small landlords exempt)."
+        ],
+        "weather": [
+          "Hot, humid summers: confirm the unit has AC or allows window units.",
+          "About 20 inches of snow in an average winter. Rowhouse sidewalks are the tenant's job to shovel on many leases."
+        ],
+        "transit": [
+          "SEPTA runs buses, subway, trolleys and Regional Rail; tap with a SEPTA Key card or contactless.",
+          "Walkable Center City means many residents skip the car entirely."
+        ]
+      },
+      "sources": [
+        { "label": "City of Philadelphia", "url": "https://www.phila.gov/" }
+      ]
+    },
+    {
+      "id": "new-york",
+      "localIncomeTax": true,
+      "name": "New York City",
+      "state": "NY",
+      "lat": 40.7128,
+      "lng": -74.006,
+      "tagline": "Fast decisions, the 40x income rule, and no more broker fees you didn't ask for.",
+      "costOfLiving": {
+        "vsUS": 65,
+        "summary": "Far above the US average, mostly rent. Most people skip the car, which offsets a little of it.",
+        "utilities": [120, 220],
+        "transitPass": "About $135/mo (30-day unlimited, or the OMNY weekly fare cap)"
+      },
+      "rent": { "studio": [2600, 4200], "twoBr": [3800, 6500], "house": [1600, 3500] },
+      "rentNotes": { "house": "Houses are rare; this range is for a room or sublet." },
+      "nuances": {
+        "taxes": [
+          "NYC residents pay a city income tax (roughly 3.1%–3.9%) on top of New York State tax. Live in New Jersey and work in Manhattan and you skip the city tax but file in two states."
+        ],
+        "parking": [
+          "Alternate-side parking means moving your car for street cleaning on posted days. Garages often cost $400–$800+ a month.",
+          "Driving into Manhattan below 60th Street triggers the congestion toll."
+        ],
+        "lease": [
+          "Deposits are capped at one month's rent statewide, and a landlord can't also demand last month's rent up front.",
+          "Under the FARE Act (since June 2025), if the landlord hired the broker, the landlord pays. Listings must show the fees you'll owe.",
+          "Many landlords want yearly income of 40x the monthly rent (80x–90x for guarantors). It's a habit, not a law; guarantor services exist."
+        ],
+        "weather": [
+          "Landlords must provide heat from October 1 to May 31 when it's cold outside, and hot water all year. Radiators can't be turned down, so ask about overheating too.",
+          "Summers are humid; window AC units usually need landlord approval and a bracket."
+        ],
+        "transit": [
+          "Tap OMNY on subways and buses; after 12 paid rides in 7 days the rest of the week is free.",
+          "Check the commute from each apartment at 8:30am on a weekday, including the walk to the station."
+        ]
+      },
+      "sources": [
+        { "label": "NYC.gov", "url": "https://www.nyc.gov/" }
+      ]
+    },
+    {
+      "id": "boston",
+      "name": "Boston",
+      "state": "MA",
+      "lat": 42.3601,
+      "lng": -71.0589,
+      "tagline": "Everyone moves on September 1st. Plan around it or pay for it.",
+      "costOfLiving": {
+        "vsUS": 45,
+        "summary": "Well above the US average, led by rent and childcare. No city income tax.",
+        "utilities": [150, 280],
+        "transitPass": "About $90/mo (MBTA LinkPass)"
+      },
+      "rent": { "studio": [2300, 3300], "twoBr": [3000, 4500], "house": [2800, 4500] },
+      "nuances": {
+        "taxes": [
+          "No city income tax. Massachusetts has a 5% flat income tax, plus 4% more on income over about $1 million."
+        ],
+        "parking": [
+          "Resident parking permits are free but require a car registered in Massachusetts at your Boston address.",
+          "Snow emergencies ban parking on main arteries; street-cleaning tows run April through November."
+        ],
+        "lease": [
+          "Most leases start September 1. Moving trucks book up months ahead, and so do the good apartments.",
+          "At move-in a landlord may charge only first month, last month, a deposit (up to one month) and a lock change.",
+          "Since August 2025, you can't be charged for a broker the landlord hired."
+        ],
+        "weather": [
+          "Nor'easters can drop a foot of snow overnight. Ask about off-street parking and who shovels.",
+          "Many older apartments have no AC, and summer heat waves are real."
+        ],
+        "transit": [
+          "The T (subway), buses and commuter rail; a CharlieCard or contactless card works.",
+          "Commute times vary a lot by line. Check during rush hour."
+        ]
+      },
+      "sources": [
+        { "label": "City of Boston", "url": "https://www.boston.gov/" }
+      ]
+    },
+    {
+      "id": "atlanta",
+      "name": "Atlanta",
+      "state": "GA",
+      "lat": 33.749,
+      "lng": -84.388,
+      "tagline": "A car city with a 30-day registration clock and a new-resident title tax.",
+      "costOfLiving": {
+        "vsUS": 3,
+        "summary": "Close to the US average. Rent is moderate, but you'll probably need a car, and that adds up.",
+        "utilities": [150, 280],
+        "transitPass": "About $95/mo (MARTA 30-day)"
+      },
+      "rent": { "studio": [1400, 2000], "twoBr": [1800, 2700], "house": [2000, 3000] },
+      "nuances": {
+        "taxes": [
+          "No city income tax. Georgia's flat income tax is a little over 5% and stepping down each year."
+        ],
+        "parking": [
+          "Register your car within 30 days of moving. New residents pay a one-time 3% title ad valorem tax instead of the 7% buyers pay.",
+          "Get a Georgia driver's license within 30 days of becoming a resident."
+        ],
+        "lease": [
+          "Deposits are capped at 2 months' rent (leases from July 2024) and are due back within 30 days.",
+          "You're owed a written move-in damage list before you pay a deposit. Walk the unit and add to it."
+        ],
+        "weather": [
+          "Hot, humid summers and heavy spring pollen. Since 2024, cooling counts as a utility the landlord must keep working.",
+          "A rare inch of ice can shut the city down. Keep a few days of supplies."
+        ],
+        "transit": [
+          "MARTA rail covers the core and the airport; most commutes are by car. Check I-75/85 traffic at your real start time.",
+          "The BeltLine trail connects several neighborhoods if you'd like to walk or bike to work."
+        ]
+      },
+      "sources": [
+        { "label": "City of Atlanta", "url": "https://www.atlantaga.gov/" },
+        { "label": "Georgia Dept. of Driver Services", "url": "https://dds.georgia.gov/" }
+      ]
+    },
+    {
+      "id": "miami",
+      "name": "Miami",
+      "state": "FL",
+      "lat": 25.7617,
+      "lng": -80.1918,
+      "tagline": "No income tax, but hurricane season and insurance costs are part of the rent math.",
+      "costOfLiving": {
+        "vsUS": 20,
+        "summary": "Above the US average. No state income tax helps; high rent, car insurance and summer power bills hurt.",
+        "utilities": [160, 300],
+        "transitPass": "About $110/mo (Miami-Dade monthly pass)"
+      },
+      "rent": { "studio": [2000, 2900], "twoBr": [2800, 4200], "house": [3000, 4500] },
+      "nuances": {
+        "taxes": [
+          "Florida has no state income tax, so your take-home pay goes further than the same salary up north."
+        ],
+        "parking": [
+          "Many buildings charge separately for parking. Towing from private lots is fast and aggressive.",
+          "Car insurance in Miami-Dade is among the most expensive in the country. Get a quote before you sign a lease that assumes a car."
+        ],
+        "lease": [
+          "Florida has no deposit cap. If nothing is deducted, the deposit is due back in 15 days; to deduct, the landlord must send certified-mail notice within 30 days.",
+          "A landlord may offer a monthly fee instead of a deposit. Compare the total cost over the lease."
+        ],
+        "weather": [
+          "Hurricane season runs June 1 to November 30. Ask about shutters or impact windows, and what happens to rent if the unit is uninhabitable.",
+          "Renters insurance usually excludes flood. Ask whether the building is in a flood zone."
+        ],
+        "transit": [
+          "Metrorail, buses and the free downtown Metromover. Most people still drive.",
+          "Brightline trains link Miami with Fort Lauderdale, West Palm Beach and Orlando."
+        ]
+      },
+      "sources": [
+        { "label": "City of Miami", "url": "https://www.miami.gov/" }
+      ]
+    },
+    {
+      "id": "austin",
+      "name": "Austin",
+      "state": "TX",
+      "lat": 30.2672,
+      "lng": -97.7431,
+      "tagline": "Free apartment locators, steep lease-break fees and real summer heat.",
+      "costOfLiving": {
+        "vsUS": 3,
+        "summary": "Around the US average. No state income tax, but high property taxes get passed into rent.",
+        "utilities": [150, 300],
+        "transitPass": "About $40/mo (CapMetro 31-day)"
+      },
+      "rent": { "studio": [1200, 1750], "twoBr": [1600, 2500], "house": [1900, 2900] },
+      "nuances": {
+        "taxes": [
+          "Texas has no state income tax. Property taxes are high, and landlords pass them through in rent."
+        ],
+        "parking": [
+          "Residential permit parking zones cover blocks near UT and downtown.",
+          "Texas gives new residents 90 days to get a Texas driver's license, and 30 days to register a car."
+        ],
+        "lease": [
+          "No statewide deposit cap; the deposit must come back within 30 days of move-out once you give a forwarding address in writing.",
+          "Many leases use a standard form with a reletting fee (often about 85% of a month's rent) if you break the lease. Read that clause.",
+          "Apartment locators are common and usually free to you, since buildings pay them."
+        ],
+        "weather": [
+          "Expect weeks above 100°F. Confirm the AC works and ask what a typical August power bill is.",
+          "Winter freezes are rare but serious. Ask how the building protects pipes."
+        ],
+        "transit": [
+          "CapMetro buses and one MetroRail line; most people drive. I-35 at rush hour is slow.",
+          "Scooters and bikes are popular downtown and near campus."
+        ]
+      },
+      "sources": [
+        { "label": "City of Austin", "url": "https://www.austintexas.gov/" }
+      ]
+    },
+    {
+      "id": "chicago",
+      "name": "Chicago",
+      "state": "IL",
+      "lat": 41.8781,
+      "lng": -87.6298,
+      "tagline": "Strong tenant protections, a city sticker for your car, and a real winter.",
+      "costOfLiving": {
+        "vsUS": 10,
+        "summary": "A little above the US average. Rent is reasonable for a big city; sales tax is among the highest in the country.",
+        "utilities": [140, 260],
+        "transitPass": "About $75/mo (CTA 30-day)"
+      },
+      "rent": { "studio": [1500, 2300], "twoBr": [2000, 3200], "house": [2100, 3200] },
+      "nuances": {
+        "taxes": [
+          "No city income tax. Illinois has a 4.95% flat income tax, and sales tax in Chicago is about 10.25%."
+        ],
+        "parking": [
+          "Any car kept in Chicago needs a City Sticker, bought soon after you move; residential zone permits are separate.",
+          "Overnight parking is banned on some main streets December 1 to April 1, and others are towed after 2 inches of snow."
+        ],
+        "lease": [
+          "Chicago's tenant ordinance (RLTO) requires a deposit receipt, a separate account and yearly interest. Landlords who break it can owe double the deposit.",
+          "Many buildings charge a non-refundable move-in fee instead of a deposit. Compare the totals."
+        ],
+        "weather": [
+          "Sub-zero wind chills happen most winters. Ask whether heat is included and how drafty the windows are.",
+          "Lakefront neighborhoods are cooler in summer and windier in winter."
+        ],
+        "transit": [
+          "The CTA 'L' and buses cover most of the city; tap with Ventra or contactless.",
+          "Living near an 'L' stop on your line usually beats a cheaper unit with a transfer."
+        ]
+      },
+      "sources": [
+        { "label": "City of Chicago", "url": "https://www.chicago.gov/" }
+      ]
+    },
+    {
+      "id": "denver",
+      "localIncomeTax": true,
+      "name": "Denver",
+      "state": "CO",
+      "lat": 39.7392,
+      "lng": -104.9903,
+      "tagline": "Thin air, quick-melting snow, hail season and a small monthly head tax.",
+      "costOfLiving": {
+        "vsUS": 12,
+        "summary": "Above the US average, mostly housing. Utilities are moderate; car insurance has climbed with hail claims.",
+        "utilities": [120, 220],
+        "transitPass": "About $90/mo (RTD monthly)"
+      },
+      "rent": { "studio": [1450, 2000], "twoBr": [1900, 2900], "house": [2300, 3300] },
+      "nuances": {
+        "taxes": [
+          "Denver's Occupational Privilege Tax takes $5.75 a month from employees earning more than $500 a month in the city.",
+          "Colorado has a flat state income tax of about 4.4%."
+        ],
+        "parking": [
+          "Street sweeping runs roughly April to November on posted days. Check the signs.",
+          "Hail can total a car in minutes. A covered spot is worth asking about."
+        ],
+        "lease": [
+          "Deposits are capped at 2 months' rent, and since January 2026 they must come back within 30 days (a lease can stretch it to 60 at most).",
+          "Pet deposits are capped at $300 and must be refundable."
+        ],
+        "weather": [
+          "At 5,280 feet you'll dehydrate faster and burn quicker. Take it easy the first week.",
+          "Snow usually melts within days, but spring storms can be heavy, and big hail comes May to August."
+        ],
+        "transit": [
+          "RTD light rail and buses; the A Line runs to the airport.",
+          "Weekend I-70 mountain traffic is notorious. Plan ski days early."
+        ]
+      },
+      "sources": [
+        { "label": "City and County of Denver", "url": "https://www.denvergov.org/" }
+      ]
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle",
+      "state": "WA",
+      "lat": 47.6062,
+      "lng": -122.3321,
+      "tagline": "No income tax, renter-friendly move-in rules, and dark, damp winters.",
+      "costOfLiving": {
+        "vsUS": 40,
+        "summary": "Well above the US average, led by rent. No state income tax offsets some of it; sales tax is over 10%.",
+        "utilities": [120, 220],
+        "transitPass": "About $100/mo (ORCA PugetPass)"
+      },
+      "rent": { "studio": [1800, 2600], "twoBr": [2500, 3800], "house": [2800, 4000] },
+      "nuances": {
+        "taxes": [
+          "Washington has no state income tax. Seattle's sales tax is about 10.35%."
+        ],
+        "parking": [
+          "Many neighborhoods are Restricted Parking Zones (RPZ) and need a permit for long stays on the street.",
+          "Get a Washington license within 30 days of becoming a resident, and register your car within 30 days."
+        ],
+        "lease": [
+          "In Seattle, the deposit plus non-refundable move-in fees can't exceed one month's rent, and you can ask to pay them in installments.",
+          "Landlords must post their screening criteria and offer the unit to the first qualified applicant (first-in-time rule).",
+          "Statewide, nothing can be kept for damage that isn't on the signed move-in checklist."
+        ],
+        "weather": [
+          "Gray and drizzly October to May, with sunset around 4:20pm in December. Plan for a light lamp and a rain shell.",
+          "Many apartments lack AC, and summer heat waves have become more common."
+        ],
+        "transit": [
+          "Link light rail, buses and ferries; tap with an ORCA card. Many employers subsidize passes.",
+          "Hills and bridges make some short distances slow. Check the commute at rush hour."
+        ]
+      },
+      "sources": [
+        { "label": "City of Seattle", "url": "https://www.seattle.gov/" }
+      ]
+    },
+    {
+      "id": "charlotte",
+      "name": "Charlotte",
+      "state": "NC",
+      "lat": 35.2271,
+      "lng": -80.8431,
+      "tagline": "A growing banking hub where your car pays property tax every year.",
+      "costOfLiving": {
+        "vsUS": -2,
+        "summary": "Around or slightly below the US average. Rent is moderate; most households need a car.",
+        "utilities": [140, 260],
+        "transitPass": "About $90/mo (CATS monthly)"
+      },
+      "rent": { "studio": [1350, 1800], "twoBr": [1650, 2400], "house": [1800, 2600] },
+      "nuances": {
+        "taxes": [
+          "No city income tax. North Carolina's flat income tax is about 4% and stepping down.",
+          "Your car is taxed every year as personal property, billed together with your registration renewal."
+        ],
+        "parking": [
+          "Uptown parking is expensive; most apartments outside Uptown include parking.",
+          "North Carolina expects new residents to get an NC driver's license within 60 days."
+        ],
+        "lease": [
+          "Deposits are capped at 2 months' rent (1.5 months for month-to-month) and are due back within 30 days.",
+          "New apartment complexes often run move-in specials. Ask what the rent is after the special ends."
+        ],
+        "weather": [
+          "Hot, humid summers and the occasional ice storm. Ask how the unit is heated and cooled.",
+          "Late-summer tropical storms can bring heavy rain inland."
+        ],
+        "transit": [
+          "The LYNX Blue Line light rail runs through Uptown; elsewhere most people drive.",
+          "I-77 and I-485 back up at rush hour. Test your commute at your real start time."
+        ]
+      },
+      "sources": [
+        { "label": "City of Charlotte", "url": "https://www.charlottenc.gov/" }
+      ]
+    },
+    {
+      "id": "nashville",
+      "name": "Nashville",
+      "state": "TN",
+      "lat": 36.1627,
+      "lng": -86.7816,
+      "tagline": "No tax on wages, but one of the highest sales taxes in the country.",
+      "costOfLiving": {
+        "vsUS": 3,
+        "summary": "Around the US average. No income tax on wages, offset by a high sales tax, groceries included.",
+        "utilities": [140, 260],
+        "transitPass": "About $40–$60/mo (WeGo monthly)"
+      },
+      "rent": { "studio": [1450, 1950], "twoBr": [1800, 2700], "house": [2000, 3000] },
+      "nuances": {
+        "taxes": [
+          "Tennessee doesn't tax wages. Sales tax in Nashville is about 9.25%, and groceries are taxed too, at a lower rate."
+        ],
+        "parking": [
+          "Downtown and the Gulch charge for nearly all parking; some neighborhoods use residential permits.",
+          "Tennessee gives new residents 30 days to get a Tennessee driver's license."
+        ],
+        "lease": [
+          "Tennessee has no deposit cap. The state's deposit rules apply in larger counties, including Davidson (Nashville).",
+          "Short-term rental rules are strict; if you plan to sublet, check the lease and the city's permit rules first."
+        ],
+        "weather": [
+          "Spring is tornado season. Learn where the building's safe spot is and turn on weather alerts.",
+          "Summers are hot and humid; a typical winter has little snow, but ice can close roads."
+        ],
+        "transit": [
+          "WeGo buses cover the core; most people drive. I-24 and I-65 rush hours are slow.",
+          "Downtown is walkable, but neighborhoods spread out fast."
+        ]
+      },
+      "sources": [
+        { "label": "Metro Nashville", "url": "https://www.nashville.gov/" }
+      ]
+    }
+  ]
+}

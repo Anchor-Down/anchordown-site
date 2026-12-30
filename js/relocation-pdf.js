@@ -652,7 +652,6 @@
             [share ? 'YOUR RENT SHARE (EST.)' : 'TYPICAL RENT (EST.)', rent ? T.range(rent) + '/mo' : T.range([1200, 2500]) + ' (US)', C.sky, 'city'],
             !(c && c.costOfLiving) && ctx.advice && ctx.advice.monthly.length
                 ? ['MONTHLY BUDGET (EST.)', T.range(ctx.advice.monthly.reduce((a, m) => [a[0] + m.range[0], a[1] + m.range[1]], [0, 0])), C.teal, 'star']
-                : c && c.census ? ['RENT VS. THE US MEDIAN', Math.abs(c.census.vsUS) < 3 ? 'About the same' : Math.abs(c.census.vsUS) + '% ' + (c.census.vsUS > 0 ? 'above' : 'below'), C.teal, 'star']
                 : ['COST OF LIVING', c && c.costOfLiving ? (T.vsUSLabel(c.costOfLiving.vsUS) || 'See city page') : 'Look it up locally', C.teal, 'star'],
             ['DEPOSIT CAP', R ? (capM ? capM + ' month' + (capM === 1 ? '' : 's') + '\u2019 rent' : 'No state cap') : 'Check local law', C.coral, 'pin']
         ];
@@ -909,10 +908,10 @@
             const col = c.costOfLiving || {};
             const rent = c.rent || {};
             const rows = [];
-            if (col.vsUS != null) rows.push([{ t: 'Cost of living', bold: true }, T.vsUSLabel(col.vsUS) || '', col.summary || '']);
+            if (col.vsUS != null) rows.push([{ t: 'Cost of living', bold: true }, T.vsUSLabel(col.vsUS) || '', [col.summary, col.metro ? 'Federal figure for the ' + col.metro + ' metro area, 2025.' : ''].filter(Boolean).join(' ')]);
             if (rent[v.housing]) rows.push([{ t: 'Rent, ' + HOUSING[v.housing].label, bold: true }, T.range(rent[v.housing]) + '/mo', (c.rentNotes && c.rentNotes[v.housing]) || (c.census ? T.CENSUS_NOTE : '') || 'Typical range for the main neighborhoods']);
-            if (c.census) rows.push([{ t: 'Compared with the US', bold: true }, '', 'Rents here run ' + T.rentVsUS(c.census.vsUS) + ' (all apartment and house sizes).']);
-            if (col.utilities) rows.push([{ t: 'Utilities', bold: true }, T.range(col.utilities) + '/mo', 'Electric, gas, water and internet for one household']);
+            if (typeof c.rentVsUS === 'number') rows.push([{ t: 'Rent vs. the US', bold: true }, '', 'Rents in the city run ' + T.rentVsUS(c.rentVsUS) + ' (all apartment and house sizes).']);
+            if (col.utilities) rows.push([{ t: 'Utilities', bold: true }, T.range(col.utilities) + '/mo', 'Electric, gas and water: about what the middle half of homes here pay. Internet is extra.']);
             if (col.transitPass) rows.push([{ t: 'Transit', bold: true }, '', col.transitPass]);
             if (rows.length) st.table([{ label: 'At a glance', w: 0.25 }, { label: 'Estimate', w: 0.26 }, { label: 'Notes', w: 0.49 }], rows, { after: 8 });
             const cats = (ctx.data && ctx.data.categories) || {};

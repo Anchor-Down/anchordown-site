@@ -39,7 +39,7 @@
             </div>
             <div class="drawer-scroll">
                 <p class="drawer-tagline">${esc(c.tagline || '')}</p>
-                ${census ? '' : `<div class="drawer-block" style="border-top:0;margin-top:0;padding-top:0">
+                <div class="drawer-block" style="border-top:0;margin-top:0;padding-top:0">
                     <h4>Cost of living <span class="est-badge">Estimate</span></h4>
                     <div class="col-row">
                         <div class="col-stat"><b>${typeof col.vsUS === 'number' ? (col.vsUS > 0 ? '+' : '') + col.vsUS + '%' : '—'}</b><span>vs. US average</span></div>
@@ -47,14 +47,15 @@
                         <div class="col-stat"><b>${rent.studio ? esc(T.money(rent.studio[0])) + '+' : '—'}</b><span>Studio / 1BR rent</span></div>
                     </div>
                     ${col.summary ? `<p class="drawer-note">${esc(col.summary)}</p>` : ''}
-                </div>`}
-                <div class="drawer-block"${census ? ' style="border-top:0;margin-top:0;padding-top:0"' : ''}>
+                    ${col.metro ? `<p class="drawer-note" style="margin-top:.4rem">Cost of living is the 2025 federal figure for the ${esc(col.metro)} metro area. Utilities are electric, gas and water: about what the middle half of homes here pay.</p>` : ''}
+                </div>
+                <div class="drawer-block">
                     <h4>${census ? 'Rent to plan for' : 'Typical rent'} <span class="est-badge">Estimate</span></h4>
                     <table class="rent-table"><tbody>
                         ${Object.keys(RENT_LABELS).filter(k => rent[k]).map(k => `<tr><th scope="row">${RENT_LABELS[k]}${c.rentNotes && c.rentNotes[k] ? ' *' : ''}</th><td>${esc(T.range(rent[k]))}/mo</td></tr>`).join('')}
                     </tbody></table>
                     ${c.rentNotes ? Object.keys(c.rentNotes).map(k => `<p class="drawer-note" style="margin-top:.4rem">* ${esc(c.rentNotes[k])}</p>`).join('') : ''}
-                    ${census ? `<p class="drawer-note" style="margin-top:.5rem">Rents here run <strong>${esc(T.rentVsUS(census.vsUS))}</strong>. ${esc(T.CENSUS_NOTE)}</p>` : ''}
+                    ${typeof c.rentVsUS === 'number' ? `<p class="drawer-note" style="margin-top:.5rem">Rents in the city run <strong>${esc(T.rentVsUS(c.rentVsUS))}</strong>.${census ? ' ' + esc(T.CENSUS_NOTE) : ''}</p>` : ''}
                     ${col.transitPass ? `<p class="drawer-note" style="margin-top:.5rem">Transit: ${esc(col.transitPass)}</p>` : ''}
                 </div>
                 ${nuanceBlocks}
@@ -72,7 +73,7 @@
         return `<div class="drawer-empty">
             <span class="est-badge">Pick a city</span>
             <h3>What's it really like to move there?</h3>
-            <p>Choose a city on the map or search for one. You'll see estimated rent, the local rules newcomers miss, and a button that builds your free relocation PDF for that city.</p>
+            <p>Choose a city on the map or from the list. You'll see estimated rent, the local rules newcomers miss, and a button that builds your free relocation PDF for that city.</p>
         </div>`;
     }
 
@@ -82,7 +83,7 @@
         if (!c || !drawer) return;
         activeId = id;
         drawer.innerHTML = drawerHtml(c);
-        document.querySelectorAll('[data-city-chip]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cityChip === id)));
+        const picker = $('[data-city-select]'); if (picker) picker.value = id;
         Object.keys(markers).forEach(k => {
             const el = markers[k].getElement && markers[k].getElement();
             if (el) el.classList.toggle('is-active', k === id);
@@ -99,39 +100,20 @@
         activeId = null;
         const drawer = $('#cityDrawer');
         if (drawer) drawer.innerHTML = emptyHtml();
-        document.querySelectorAll('[data-city-chip]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        const picker = $('[data-city-select]'); if (picker) picker.value = '';
         Object.keys(markers).forEach(k => { const el = markers[k].getElement && markers[k].getElement(); if (el) el.classList.remove('is-active'); });
     }
 
-    function renderChips() {
-        const box = $('[data-city-chips]');
+    function renderPicker() {
+        const box = $('[data-city-select]');
         if (!box) return;
-        const input = $('[data-city-search]');
-        const more = $('[data-city-more]');
-        const list = data.cities.slice().sort((a, b) => a.name.localeCompare(b.name) || a.state.localeCompare(b.state));
-        const stateName = c => { const R = T.stateRules(c.state); return (R ? R.name : c.state).toLowerCase(); };
-        let all = false;
-        const draw = () => {
-            const q = (input ? input.value : '').toLowerCase().replace(/\./g, '').trim();
-            const shown = q
-                ? list.filter(c => { const label = (c.name + ', ' + c.state).toLowerCase().replace(/\./g, ''); return label.indexOf(q) === 0 || label.indexOf(' ' + q) > -1 || stateName(c).indexOf(q) === 0; })
-                : (all ? list : list.filter(c => !c.census));
-            box.innerHTML = shown.map(c => `<button type="button" class="city-chip" data-city-chip="${esc(c.id)}" aria-pressed="${c.id === activeId}">${esc(c.name)}, ${esc(c.state)}</button>`).join('') ||
-                '<p class="city-none">That city isn\'t on the map yet, but your free PDF still works for it. Choose "Other city" in the form below.</p>';
-            if (more) { more.hidden = Boolean(q); more.textContent = all ? 'Show fewer cities' : 'Show all ' + list.length + ' cities'; more.setAttribute('aria-expanded', String(all)); }
-        };
-        draw();
-        if (input) {
-            input.addEventListener('input', draw);
-            input.addEventListener('keydown', e => {
-                if (e.key !== 'Enter') return;
-                e.preventDefault();
-                const first = input.value.trim() && box.querySelector('[data-city-chip]');
-                if (first) first.click();
-            });
-        }
-        if (more) more.addEventListener('click', () => { all = !all; draw(); });
-        document.querySelectorAll('[data-city-count]').forEach(el => { el.textContent = String(list.length); });
+        // One dropdown, grouped by state.
+        const groups = {};
+        data.cities.forEach(c => { const R = T.stateRules(c.state); const n = R ? R.name : c.state; (groups[n] = groups[n] || []).push(c); });
+        box.innerHTML = '<option value="">Choose a city</option>' + Object.keys(groups).sort().map(n =>
+            `<optgroup label="${esc(n)}">${groups[n].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.id)}">${esc(c.name)}, ${esc(c.state)}</option>`).join('')}</optgroup>`).join('');
+        box.addEventListener('change', () => { if (box.value) { openCity(box.value); initMap(); } else closeDrawer(); });
+        document.querySelectorAll('[data-city-count]').forEach(el => { el.textContent = String(data.cities.length); });
         const disc = $('[data-map-disclaimer]');
         if (disc && data.disclaimer) disc.textContent = data.disclaimer + (data.updated ? ' Updated ' + data.updated + '.' : '');
     }
@@ -185,7 +167,7 @@
         if (!section) return;
         T.loadCities().then(d => {
             data = d;
-            renderChips();
+            renderPicker();
         }).catch(() => {
             const fb = $('[data-map-fallback]');
             if (fb) { fb.hidden = false; fb.textContent = 'City data couldn\'t load. If you opened this file directly, serve the folder over http (see README-TOOLS.md).'; }
@@ -201,8 +183,6 @@
         }
 
         document.addEventListener('click', e => {
-            const chip = e.target.closest('[data-city-chip]');
-            if (chip) { openCity(chip.dataset.cityChip); initMap(); return; }
             if (e.target.closest('[data-drawer-close]')) { closeDrawer(); return; }
             const cta = e.target.closest('[data-pdf-city]');
             if (cta && window.AnchorPDF) { e.preventDefault(); window.AnchorPDF.prefill({ destinationId: cta.dataset.pdfCity }); }

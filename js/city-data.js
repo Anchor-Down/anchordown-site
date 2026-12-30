@@ -6,7 +6,9 @@
 (function () {
     'use strict';
 
-    const CITIES_URL = 'data/cities.json';
+    // Same ?v= as this script, so a browser never pairs new code with old data.
+    const VERSION = ((document.currentScript && document.currentScript.src) || '').split('?')[1] || '';
+    const CITIES_URL = 'data/cities.json' + (VERSION ? '?' + VERSION : '');
     let citiesPromise = null;
     const scriptPromises = {};
 
@@ -93,7 +95,7 @@
         return 'About ' + Math.abs(v) + '% ' + (v > 0 ? 'above' : 'below') + ' the US average';
     }
 
-    /* Cities with a "census" block: rents are built from the Census median. */
+    /* Cities with a "census" block: the rent ranges are built from the Census median. */
     const CENSUS_NOTE = 'The low end is the Census Bureau median for people already renting here (2020-2024, utilities included). New listings usually cost more, so the high end adds 35% for a studio or 1BR and 50% for bigger places.';
     function rentVsUS(v) {
         if (typeof v !== 'number') return '';

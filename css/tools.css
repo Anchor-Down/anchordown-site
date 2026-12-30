@@ -11,7 +11,8 @@
 .map-wrap { display: grid; gap: 1.25rem; align-items: stretch; }
 @media (min-width: 960px) { .map-wrap { grid-template-columns: minmax(0, 1fr) 400px; } }
 
-.map-stage { position: relative; border-radius: 1.25rem; overflow: hidden;
+/* isolation keeps the map's own layers under the menu bar and the chat. */
+.map-stage { position: relative; isolation: isolate; border-radius: 1.25rem; overflow: hidden;
     border: 1px solid #d7eeee; box-shadow: 0 18px 40px rgba(15, 32, 50, 0.10); background: #e8eef2; }
 .city-map { height: 380px; width: 100%; }
 @media (min-width: 640px) { .city-map { height: 460px; } }

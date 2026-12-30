@@ -282,3 +282,35 @@ html:not(.ad-news) [data-news] { display: none !important; }
     .survey-shell .resume-banner p { flex: 1 1 70%; }
 }
 .city-drawer { scroll-margin-top: 5.5rem; }
+
+/* "Is the offer enough?" pay check */
+.offer-band { background: #ffffff; }
+.offer-card { display: grid; gap: 1.5rem; max-width: 62rem; margin-inline: auto; background: #eef7f7; border: 1px solid #d7eeee; border-radius: 1.5rem; padding: 1.25rem; }
+.offer-form { display: grid; gap: 1rem; align-content: start; }
+.offer-form label { display: block; font: 700 0.95rem/1.3 Inter, system-ui, sans-serif; color: #0f2032; margin-bottom: 0.4rem; }
+.offer-card .offer-form select, .offer-card .offer-form input[type="text"] { width: 100%; font: 600 1rem/1.3 Inter, system-ui, sans-serif; color: #0f2032; background-color: #ffffff;
+    border: 2px solid #b0dcdd; border-radius: 0.9rem; padding: 0.8rem 1rem; }
+.offer-card .offer-form select:focus, .offer-card .offer-form input[type="text"]:focus { outline: 3px solid #fbbf24; outline-offset: 2px; border-color: #2a7b80; }
+.offer-pay { position: relative; }
+.offer-pay span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font: 700 1rem/1 Inter, system-ui, sans-serif; color: #4b5563; }
+.offer-card .offer-form .offer-pay input[type="text"] { padding-left: 2rem; }
+.offer-form small { color: #4b5563; font-size: 0.8125rem; line-height: 1.5; }
+.offer-result { background: #ffffff; border-radius: 1.15rem; padding: 1.25rem; min-width: 0; }
+.offer-big { margin: 0; color: #193651; font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+.offer-big span { display: block; }
+.offer-big b { display: block; font-size: clamp(2.5rem, 9vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; color: #226266; font-variant-numeric: tabular-nums; }
+.offer-line { margin: 0.75rem 0 0; color: #4b5563; line-height: 1.55; }
+.offer-facts { margin: 1.1rem 0 0; }
+.offer-facts > div { display: grid; gap: 0.15rem; padding: 0.8rem 0; border-top: 1px solid #e5e9ef; }
+.offer-facts dt { color: #4b5563; font-size: 0.875rem; font-weight: 600; }
+.offer-facts dd { margin: 0; color: #0f2032; font-weight: 800; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.offer-facts small { display: block; font-weight: 500; font-size: 0.8125rem; line-height: 1.5; color: #4b5563; }
+.offer-cta { width: 100%; margin-top: 0.5rem; }
+.offer-empty { margin: 0; color: #4b5563; }
+.offer-note { max-width: 62rem; margin: 1rem auto 0; font-size: 0.8125rem; line-height: 1.55; color: #4b5563; }
+@media (min-width: 820px) {
+    .offer-card { grid-template-columns: 19rem 1fr; gap: 2rem; padding: 2rem; }
+    .offer-result { padding: 1.75rem; }
+    .offer-facts > div { grid-template-columns: 15rem 1fr; align-items: baseline; }
+}
+#offer-check, #free, #faq { scroll-margin-top: 3.5rem; }

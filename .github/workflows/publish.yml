@@ -15,7 +15,7 @@ permissions:
 # Its own line, so it never waits behind the old "pages build and deployment"
 # jobs. The newest upload replaces one that is still running.
 concurrency:
-  group: anchor-down-publish
+  group: anchor-down-publish-2
   cancel-in-progress: true
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
       - name: Checkout
